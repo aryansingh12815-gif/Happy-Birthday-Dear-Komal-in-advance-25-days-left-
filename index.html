@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special 💖</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+<style>
+body {
+    margin:0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fff0f5, #ffd6e0);
+    overflow:hidden;
+}
+
+.heart {
+    position:absolute;
+    color:#ff4d6d;
+    animation: float 6s linear infinite;
+}
+@keyframes float {
+    0% {transform: translateY(100vh) scale(0);}
+    100% {transform: translateY(-10vh) scale(1);}
+}
+
+.card {
+    background:white;
+    padding:25px;
+    border-radius:25px;
+    text-align:center;
+    width:90%;
+    max-width:400px;
+    margin:auto;
+    margin-top:50px;
+    box-shadow:0 10px 30px rgba(255,77,109,0.3);
+    position:relative;
+    z-index:10;
+}
+
+h1 {
+    color:#ff4d6d;
+    font-size:1.4rem;
+}
+
+#timer {
+    display:flex;
+    justify-content:space-between;
+    margin:15px 0;
+}
+
+.time-box {
+    background:#fff0f3;
+    padding:10px;
+    border-radius:15px;
+    width:23%;
+}
+
+.time-val {
+    font-weight:bold;
+    color:#ff4757;
+}
+
+.photo-frame {
+    height:200px;
+    border-radius:15px;
+    overflow:hidden;
+    margin:15px 0;
+}
+
+img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+button {
+    background:#ff4d6d;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+#message {
+    margin-top:15px;
+    display:none;
+    min-height:50px;
+}
+
+.cursor {
+    display:inline-block;
+    width:2px;
+    background:black;
+    animation: blink 1s infinite;
+}
+@keyframes blink {
+    50% {opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="song" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<div class="card">
+    <h1>Waiting for May 2nd, My Special One 💖</h1>
+
+    <div id="timer">
+        <div class="time-box"><span id="days"></span><br>Days</div>
+        <div class="time-box"><span id="hours"></span><br>Hrs</div>
+        <div class="time-box"><span id="mins"></span><br>Min</div>
+        <div class="time-box"><span id="secs"></span><br>Sec</div>
+    </div>
+
+    <div class="photo-frame">
+        <img src="https://via.placeholder.com/400x300?text=Your+Photo">
+    </div>
+
+    <button onclick="startLove()">Tap for Surprise 💖</button>
+
+    <div id="message"></div>
+</div>
+
+<script>
+const target = new Date("May 2, 2026 00:00:00").getTime();
+
+function updateTimer(){
+    let now = new Date().getTime();
+    let diff = target - now;
+
+    if(diff > 0){
+        let d = Math.floor(diff/(1000*60*60*24));
+        let h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+        let m = Math.floor((diff%(1000*60*60))/(1000*60));
+        let s = Math.floor((diff%(1000*60))/1000);
+
+        document.getElementById("days").innerText=d;
+        document.getElementById("hours").innerText=h;
+        document.getElementById("mins").innerText=m;
+        document.getElementById("secs").innerText=s;
+    }
+}
+setInterval(updateTimer,1000);
+
+setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.innerHTML="💖";
+    heart.className="heart";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*20)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},500);
+
+function typeText(text){
+    let i=0;
+    let msg=document.getElementById("message");
+    msg.innerHTML="";
+    msg.style.display="block";
+
+    let interval=setInterval(()=>{
+        msg.innerHTML += text.charAt(i);
+        i++;
+        if(i>=text.length) clearInterval(interval);
+    },40);
+}
+
+function startLove(){
+    document.getElementById("song").play();
+
+    confetti({
+        particleCount:200,
+        spread:80
+    });
+
+    let now = new Date().getTime();
+    let diff = target - now;
+    let days = Math.floor(diff/(1000*60*60*24));
+
+    typeText("Just " + days + " days left... 💖\nI can't wait to see your smile 😊\nYou're really special to me ❤️");
+}
+
+setInterval(()=>{
+    let now = new Date();
+    if(now.getDate()==2 && now.getMonth()==4){
+        confetti({particleCount:300, spread:120});
+        typeText("🎉 HAPPY BIRTHDAY 🎂💖");
+    }
+},60000);
+
+</script>
+
+</body>
+</html>
